@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F3EFE6" />
+  <title>SILVERGATE — Archival Cinema &amp; Living Projection House</title>
+  <meta name="description" content="Explore thousands of films, open-archive full features, and acclaimed series inside a tactile 35mm cinema vault and velvet projection room." />
+
+  <!-- Editorial & Tactile Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/silvergate.css" />
+
+  <!-- Pinned Zero-Build Motion Engines -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Continuous 60fps 35mm Optical Gate & Dust Atmosphere -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mechanical Shutter Transition Blades -->
+  <div id="shutter-curtain" class="shutter-curtain" aria-hidden="true">
+    <div class="shutter-blade shutter-top"></div>
+    <div class="shutter-blade shutter-bottom"></div>
+    <div class="shutter-seal">
+      <span class="shutter-aperture"></span>
+      <span class="shutter-label">GATE ENGAGED</span>
+    </div>
+  </div>
+
+  <!-- Top Archival Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#foyer" class="brand-mark" aria-label="Silvergate Home">
+        <span class="brand-sprocket" aria-hidden="true"></span>
+        <span class="brand-wordmark">SILVERGATE</span>
+        <span class="brand-edition">House of 35mm</span>
+      </a>
+
+      <form class="vault-search-form" id="vault-search-form" role="search">
+        <label for="vault-search-input" class="sr-only">Search thousands of movies and series</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="M16.5 16.5L21 21" stroke-linecap="round" />
+        </svg>
+        <input
+          id="vault-search-input"
+          type="search"
+          placeholder="Search films, directors, series, or moods..."
+          autocomplete="off"
+        />
+        <button type="submit" class="search-submit">Index</button>
+      </form>
+
+      <nav class="header-actions" aria-label="Archive Tools">
+        <button type="button" class="nav-pill" id="open-watchlist-btn" aria-haspopup="dialog">
+          <span>Saved Reels</span>
+          <span class="count-badge" id="watchlist-count">0</span>
+        </button>
+        <button type="button" class="nav-pill nav-pill-brass" id="open-splicer-btn" aria-controls="splicer-dock">
+          <span>Double-Bill</span>
+          <span class="count-badge" id="splicer-count">0/2</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Asymmetric Editorial Foyer & Optical Mood Dial -->
+    <section class="foyer-section" id="foyer" aria-label="Cinema Foyer">
+      <div class="foyer-grid">
+        <div class="foyer-editorial">
+          <div class="archival-stamp">
+            <span class="stamp-dot" aria-hidden="true"></span>
+            <span>Vault Folio No. 35 — Open Public &amp; Studio Holdings</span>
+          </div>
+
+          <h1 class="foyer-title">
+            <span class="mask-line"><span>Cinema,</span></span>
+            <span class="mask-line"><span>held to</span> <em>the light.</em></span>
+          </h1>
+
+          <p class="foyer-lead">
+            Pull a lobby card from its archival sleeve, calibrate the optical mood dial, or splice two features into a private late-night screening.
+          </p>
+
+          <!-- Invented Feature 1: Tactile Brass Optical Mood Dial -->
+          <div class="mood-dial-stage" aria-label="Optical Mood Dial Filter">
+            <div class="mood-dial-header">
+              <div>
+                <span class="dial-kicker">Optical Calibration</span>
+                <h2 class="dial-heading">Mood Prism</h2>
+              </div>
+              <button type="button" class="dial-reset-btn" id="mood-reset-btn">Reset Gate</button>
+            </div>
+
+            <div class="mood-dial-body">
+              <div class="reticle-housing" id="mood-reticle" role="slider" tabindex="0" aria-label="Drag to blend Pacing and Atmosphere">
+                <div class="reticle-ring-outer"></div>
+                <div class="reticle-ring-inner"></div>
+                <div class="reticle-crosshair-x"></div>
+                <div class="reticle-crosshair-y"></div>
+                <span class="axis-tag axis-top">Sunlit</span>
+                <span class="axis-tag axis-bottom">Nocturnal</span>
+                <span class="axis-tag axis-left">Poetic</span>
+                <span class="axis-tag axis-right">Kinetic</span>
+                <button type="button" class="mood-puck" id="mood-puck" aria-label="Mood calibration lens"></button>
+              </div>
+
+              <div class="mood-readout">
+                <div class="mood-badge" id="mood-active-label">All Archival Holdings</div>
+                <p class="mood-description" id="mood-active-desc">
+                  Drag the brass lens across the reticle or tap a screening notch below to rearrange the catalog by atmosphere.
+                </p>
+                <div class="mood-presets" role="group" aria-label="Quick Mood Presets">
+                  <button type="button" class="preset-chip is-active" data-preset="all">Full Vault</button>
+                  <button type="button" class="preset-chip" data-preset="kinetic">High-Voltage</button>
+                  <button type="button" class="preset-chip" data-preset="nocturnal">Midnight Noir</button>
+                  <button type="button" class="preset-chip" data-preset="sunlit">Matinee Gold</button>
+                  <button type="button" class="preset-chip" data-preset="poetic">Slow Cinema</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stage: Tactile 35mm Gate Spotlight -->
+        <aside class="spotlight-stage" aria-label="Featured Gate Projection">
+          <div class="spotlight-frame" id="spotlight-frame">
+            <div class="sprocket-strip sprocket-top" aria-hidden="true"></div>
+
+            <div class="spotlight-canvas" id="spotlight-canvas">
+              <img
+                id="spotlight-img"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'%3E%3Crect width='600' height='800' fill='%23161513'/%3E%3Ccircle cx='300' cy='360' r='160' fill='%23D94326'/%3E%3Crect x='90' y='560' width='420' height='4' fill='%23F3EFE6'/%3E%3C/svg%3E"
+                alt="Featured archival film poster"
+              />
+              <div class="spotlight-vignette"></div>
+
+              <div class="spotlight-overlay">
+                <div class="spotlight-meta">
+                  <span class="meta-pill" id="spotlight-badge">Premiere Restoration</span>
+                  <span class="meta-year" id="spotlight-year">1927</span>
+                </div>
+                <h2 class="spotlight-title" id="spotlight-title">Metropolis</h2>
+                <p class="spotlight-sub" id="spotlight-sub">Sci-Fi Epic • Full Feature Stream Ready</p>
+
+                <div class="spotlight-actions">
+                  <button type="button" class="btn-project" id="spotlight-play-btn">
+                    <span class="btn-aperture" aria-hidden="true"></span>
+                    <span>Project Film</span>
+                  </button>
+                  <button type="button" class="btn-splice" id="spotlight-splice-btn">
+                    + Splice
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sprocket-strip sprocket-bottom" aria-hidden="true"></div>
+          </div>
+
+          <div class="spotlight-strip-switcher" id="spotlight-switcher" aria-label="Cycle spotlighted films">
+            <!-- Populated dynamically with contact thumbnails -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Opposing Velocity Kinetic Film Marquee -->
+    <section class="marquee-section" aria-hidden="true">
+      <div class="marquee-track marquee-forward" id="marquee-forward">
+        <div class="marquee-content">
+          <span>35MM RESTORATIONS</span>
+          <span class="marquee-diamond">◆</span>
+          <span>OPEN ARCHIVE FULL FEATURES</span>
+          <span class="marquee-diamond">◆</span>
+          <span>WORLD SERIES BROADCASTS</span>
+          <span class="marquee-diamond">◆</span>
+          <span>STUDIO TRAILERS &amp; PREVIEWS</span>
+          <span class="marquee-diamond">◆</span>
+          <span>DOUBLE-BILL SPLICER</span>
+          <span class="marquee-diamond">◆</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>35MM RESTORATIONS</span>
+          <span class="marquee-diamond">◆</span>
+          <span>OPEN ARCHIVE FULL FEATURES</span>
+          <span class="marquee-diamond">◆</span>
+          <span>WORLD SERIES BROADCASTS</span>
+          <span class="marquee-diamond">◆</span>
+          <span>STUDIO TRAILERS &amp; PREVIEWS</span>
+          <span class="marquee-diamond">◆</span>
+          <span>DOUBLE-BILL SPLICER</span>
+          <span class="marquee-diamond">◆</span>
+        </div>
+      </div>
+
+      <div class="marquee-track marquee-reverse" id="marquee-reverse">
+        <div class="marquee-content">
+          <span>NOCTURNE SCREENINGS</span>
+          <span class="marquee-star">✦</span>
+          <span>SCI-FI &amp; SPECULATIVE</span>
+          <span class="marquee-star">✦</span>
+          <span>ANIME &amp; ANIMATION</span>
+          <span class="marquee-star">✦</span>
+          <span>THRILLER &amp; NOIR</span>
+          <span class="marquee-star">✦</span>
+          <span>SILENT &amp; CLASSIC VAULT</span>
+          <span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>NOCTURNE SCREENINGS</span>
+          <span class="marquee-star">✦</span>
+          <span>SCI-FI &amp; SPECULATIVE</span>
+          <span class="marquee-star">✦</span>
+          <span>ANIME &amp; ANIMATION</span>
+          <span class="marquee-star">✦</span>
+          <span>THRILLER &amp; NOIR</span>
+          <span class="marquee-star">✦</span>
+          <span>SILENT &amp; CLASSIC VAULT</span>
+          <span class="marquee-star">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Horizontal Contact Sheet Reels -->
+    <section class="reels-section" id="reels-section" aria-label="Curated Film Reels">
+      <div class="reel-block">
+        <div class="reel-header">
+          <div>
+            <span class="reel-folio">Reel A — Full Playable Cinema</span>
+            <h2 class="reel-heading">Open-Archive Feature Films</h2>
+          </div>
+          <div class="reel-controls">
+            <button type="button" class="reel-arrow" data-reel-prev="reel-features" aria-label="Scroll left">←</button>
+            <button type="button" class="reel-arrow" data-reel-next="reel-features" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+        <div class="contact-reel" id="reel-features" tabindex="0"></div>
+      </div>
+
+      <div class="reel-block">
+        <div class="reel-header">
+          <div>
+            <span class="reel-folio">Reel B — Studio Previews &amp; Modern Hits</span>
+            <h2 class="reel-heading">Box Office &amp; Modern Trailers</h2>
+          </div>
+          <div class="reel-controls">
+            <button type="button" class="reel-arrow" data-reel-prev="reel-modern" aria-label="Scroll left">←</button>
+            <button type="button" class="reel-arrow" data-reel-next="reel-modern" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+        <div class="contact-reel" id="reel-modern" tabindex="0"></div>
+      </div>
+
+      <div class="reel-block">
+        <div class="reel-header">
+          <div>
+            <span class="reel-folio">Reel C — Episodic Broadcasts</span>
+            <h2 class="reel-heading">Acclaimed Series Holdings</h2>
+          </div>
+          <div class="reel-controls">
+            <button type="button" class="reel-arrow" data-reel-prev="reel-series" aria-label="Scroll left">←</button>
+            <button type="button" class="reel-arrow" data-reel-next="reel-series" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+        <div class="contact-reel" id="reel-series" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- Infinite Archive Catalog Wall -->
+    <section class="vault-section" id="vault-section" aria-label="Complete Cinema Archive">
+      <div class="vault-toolbar">
+        <div class="vault-title-group">
+          <span class="reel-folio">Folio Index — Multi-Source Live Vault</span>
+          <h2 class="vault-heading" id="vault-heading">Archival Holdings</h2>
+          <p class="vault-status" id="vault-status">Initializing archival shelves...</p>
+        </div>
+
+        <div class="vault-filters" role="tablist" aria-label="Catalog Format and Genre Filters">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All Holdings</button>
+          <button type="button" class="filter-tab" data-filter="full-movie" role="tab" aria-selected="false">Full Movies</button>
+          <button type="button" class="filter-tab" data-filter="modern" role="tab" aria-selected="false">Modern &amp; Trailers</button>
+          <button type="button" class="filter-tab" data-filter="series" role="tab" aria-selected="false">TV Series</button>
+          <button type="button" class="filter-tab" data-filter="sci-fi" role="tab" aria-selected="false">Sci-Fi</button>
+          <button type="button" class="filter-tab" data-filter="action" role="tab" aria-selected="false">Action</button>
+          <button type="button" class="filter-tab" data-filter="drama" role="tab" aria-selected="false">Drama</button>
+          <button type="button" class="filter-tab" data-filter="horror" role="tab" aria-selected="false">Horror &amp; Noir</button>
+          <button type="button" class="filter-tab" data-filter="animation" role="tab" aria-selected="false">Animation</button>
+        </div>
+      </div>
+
+      <div class="vault-grid" id="vault-grid" aria-live="polite">
+        <!-- Populated with tactile lobby cards -->
+      </div>
+
+      <div class="vault-pagination">
+        <button type="button" class="btn-load-more" id="load-more-btn">
+          <span>Unspool Next Reel</span>
+          <span class="load-more-sub" id="load-more-sub">Fetch More Titles</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Invented Feature 2: Persistent Double-Feature Splicer Tray -->
+  <aside class="splicer-dock" id="splicer-dock" aria-label="Double-Feature Film Splicer">
+    <div class="splicer-inner">
+      <div class="splicer-title">
+        <span class="splicer-emblem" aria-hidden="true">✂</span>
+        <div>
+          <strong>Double-Bill Splicer</strong>
+          <small>Pair two titles into a custom ticket</small>
+        </div>
+      </div>
+
+      <div class="splicer-slots">
+        <div class="splicer-slot" id="splice-slot-0">
+          <span class="slot-empty">Reel A Empty</span>
+        </div>
+        <div class="splice-bridge" aria-hidden="true">+</div>
+        <div class="splicer-slot" id="splice-slot-1">
+          <span class="slot-empty">Reel B Empty</span>
+        </div>
+      </div>
+
+      <div class="splicer-actions">
+        <button type="button" class="btn-project-bill" id="splice-launch-btn" disabled>Print &amp; Screen Bill</button>
+        <button type="button" class="btn-clear-splice" id="splice-clear-btn" aria-label="Clear splicer">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Velvet Screening Room Theater Modal -->
+  <div class="theater-modal" id="theater-modal" role="dialog" aria-modal="true" aria-labelledby="theater-title" hidden>
+    <div class="theater-backdrop" id="theater-backdrop"></div>
+    <div class="theater-chamber" id="theater-chamber">
+      <div class="theater-ambient-halo" id="theater-ambient-halo" aria-hidden="true"></div>
+
+      <header class="theater-bar">
+        <div class="theater-bar-left">
+          <span class="theater-gate-pill" id="theater-gate-pill">35mm Projection Room</span>
+          <div class="aspect-switcher" role="group" aria-label="Projection Aspect Ratio">
+            <button type="button" class="aspect-btn is-active" data-aspect="16/9">Widescreen</button>
+            <button type="button" class="aspect-btn" data-aspect="21/9">70mm Scope</button>
+            <button type="button" class="aspect-btn" data-aspect="4/3">Academy 4:3</button>
+          </div>
+        </div>
+
+        <button type="button" class="theater-close" id="theater-close-btn" aria-label="Exit Screening Room">
+          <span>Close Gate</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </header>
+
+      <div class="theater-stage-grid">
+        <div class="projection-screen-wrap" id="projection-screen-wrap">
+          <div class="projection-screen" id="projection-screen">
+            <!-- Video or Art Preview Stage injected dynamically -->
+          </div>
+        </div>
+
+        <aside class="theater-dossier">
+          <div class="dossier-header">
+            <span class="dossier-kicker" id="theater-source-tag">Archival Vault</span>
+            <h2 class="dossier-title" id="theater-title">Film Title</h2>
+            <div class="dossier-meta" id="theater-meta"></div>
+          </div>
+
+          <p class="dossier-synopsis" id="theater-synopsis"></p>
+
+          <div class="dossier-actions">
+            <button type="button" class="btn-dossier-save" id="theater-save-btn">Save to Reels</button>
+            <button type="button" class="btn-dossier-splice" id="theater-splice-btn">Add to Double-Bill</button>
+          </div>
+
+          <!-- Double-Bill Printable Ticket Preview (appears when screening a spliced pair) -->
+          <div class="double-bill-ticket" id="double-bill-ticket" hidden>
+            <div class="ticket-perforation"></div>
+            <div class="ticket-body">
+              <span class="ticket-stamp">SILVERGATE DOUBLE FEATURE TICKET</span>
+              <h3 id="ticket-pair-names">Feature A + Feature B</h3>
+              <p id="ticket-pair-notes">Intermission calibrated • Click to switch reel:</p>
+              <div class="ticket-switch-row" id="ticket-switch-row"></div>
+            </div>
+          </div>
+
+          <div class="dossier-extra" id="theater-extra"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Reels Drawer -->
+  <div class="drawer-overlay" id="watchlist-drawer" role="dialog" aria-modal="true" aria-label="Saved Reels Watchlist" hidden>
+    <div class="drawer-backdrop" id="watchlist-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="reel-folio">Personal Archive</span>
+          <h2>Saved Reels</h2>
+        </div>
+        <button type="button" class="drawer-close" id="watchlist-close-btn" aria-label="Close Saved Reels">✕</button>
+      </div>
+      <div class="drawer-list" id="watchlist-list"></div>
+    </div>
+  </div>
+
+  <!-- Peak-End Closing Impression -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-colophon">
+        <span class="footer-emblem">SILVERGATE</span>
+        <p>
+          An independent archival cinema room built with pure HTML, CSS &amp; native ES Modules. Open-archive features sourced from Internet Archive, episodic broadcasts from TVMaze, and preview reels from public studio catalogs.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <button type="button" class="footer-top-btn" id="scroll-top-btn">Rewind to Foyer ↑</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
